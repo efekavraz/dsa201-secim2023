@@ -8,7 +8,7 @@ Removing rows without a usable Twitter profile link changed the political-group 
 
 How much does keeping only records with a usable Twitter profile link change the distribution of political-group labels in the published roster? The working hypothesis was that this filter would shift the distribution more than discarding the same number of roster rows uniformly at random. The project audits the effect of an upstream cleaning decision before a downstream analysis of social media activity.
 
-## What was measured
+## What was measured?
 
 The analysis uses the public `TwitterAccountList.csv` from the #Seçim2023 lab's reproduction repository, pinned to commit `15acfc24a56a0d36e4a0b23d1a219611b8e1561b`. The source has 1,574 roster rows. The primary comparison uses the 1,501 rows with a nonblank `Party Short` value, covering 17 source labels, including BAĞIMSIZ. The 73 unlabelled rows are included as a separate category in one sensitivity check.
 
