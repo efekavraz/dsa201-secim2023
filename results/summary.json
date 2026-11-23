@@ -43,6 +43,15 @@
       "largest_gain_pp": 4.322440261570968,
       "largest_loss": "GELECEK",
       "largest_loss_pp": -5.979475771517129
+    },
+    "dataverse_v8": {
+      "roster_rows": 1506,
+      "retained_rows": 1415,
+      "tv_pp": 2.3795043618224376,
+      "largest_gain": "AKP",
+      "largest_gain_pp": 0.8901965753006778,
+      "largest_loss": "GELECEK",
+      "largest_loss_pp": -1.102539195397446
     }
   },
   "uniform_removal_benchmark": {
@@ -52,5 +61,17 @@
     "percentile_95_tv_pp": 1.1388256075524905,
     "tail_count": 0,
     "monte_carlo_p": 1e-05
+  },
+  "dataverse_v8": {
+    "source_rows": 1588,
+    "groups": 19,
+    "uniform_removal_benchmark": {
+      "seed": 2023,
+      "draws": 99999,
+      "median_tv_pp": 0.7134242769792435,
+      "percentile_95_tv_pp": 1.061013894950235,
+      "tail_count": 0,
+      "monte_carlo_p": 1e-05
+    }
   }
 }

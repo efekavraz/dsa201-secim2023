@@ -38,7 +38,7 @@ The benchmark fixes the original group counts and the total of 104 excluded rows
 
 ![Histogram of total variation under uniform removal, with the 95th percentile at 1.14 pp and the observed distance at 2.15 pp.](figures/uniform-removal.png)
 
-### Sensitivity to the definition of a usable link
+### Sensitivity to cleaning rules and source version
 
 | Analysis rule | Rows before | Rows retained | Total variation | Largest loss |
 | --- | ---: | ---: | ---: | --- |
@@ -46,8 +46,11 @@ The benchmark fixes the original group counts and the total of 104 excluded rows
 | One row per recorded handle within each label | 1,395 | 1,291 | 2.20 pp | GELECEK, −1.05 pp |
 | Include unlabelled rows as a separate group | 1,574 | 1,470 | 2.12 pp | GELECEK, −1.00 pp |
 | Require an explicit HTTP(S) scheme | 1,501 | 1,165 | 12.58 pp | GELECEK, −5.98 pp |
+| Harvard Dataverse V8 roster | 1,506 | 1,415 | 2.38 pp | GELECEK, −1.10 pp |
 
 The handle check retains every row with no usable link and removes 106 extra occurrences of the same handle within a source label before calculating baseline shares. Eight handles span multiple labels and are retained under each listed label because the source does not establish which label should take precedence. The largest gain changes from CHP to AKP after within-label deduplication. The strict-URL check shows how a formatting requirement alone can amplify the measured shift.
+
+The lab also distributes a different copy of the roster through Harvard Dataverse. The V8 file has 1,588 total rows and 19 nonblank source labels, including one non-party role label. Applying the same inclusion and parsing rules gave 2.38 pp of total variation versus the reference 95th percentile of 1.06 pp. GELECEK had the largest loss in both copies, while the largest gain in the Dataverse file belonged to AKP (+0.89 pp). The versions share much of their content and this check measures sensitivity to the source version. [Dataverse source file](https://dataverse.harvard.edu/file.xhtml?fileId=6770164)
 
 ## Scope and takeaways
 
@@ -66,7 +69,7 @@ python -m pip install -r requirements.txt
 python src/analyze.py
 ```
 
-On Windows PowerShell, activate with `.venv\Scripts\Activate.ps1`. The first analysis run downloads the pinned CSV and verifies its SHA-256 hash. Later runs reuse the verified local copy. No Twitter/X API credentials are needed. The repository contains aggregate outputs.
+On Windows PowerShell, activate with `.venv\Scripts\Activate.ps1`. The first analysis run downloads both pinned CSVs and verifies their SHA-256 hashes. Later runs reuse the verified local copies. No Twitter/X API credentials are needed. The repository contains aggregate outputs.
 
 - [Group metrics CSV](results/group_metrics.csv) includes all 17 source labels, denominators and expected exclusions under uniform removal.
 - [Summary JSON](results/summary.json) contains the data audit, sensitivity results and the simulation settings and output.

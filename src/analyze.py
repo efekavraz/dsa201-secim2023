@@ -7,7 +7,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 
-from roster import ROOT, load_roster
+from roster import DATAVERSE, DATAVERSE_CHECKSUM, ROOT, load_roster
 
 SEED = 2023
 SIMULATIONS = 99_999
@@ -33,7 +33,7 @@ def compare_shares(roster, keep):
     counts["roster_share_pct"] = 100 * counts["roster_rows"] / total
     counts["retained_share_pct"] = 100 * counts["retained_rows"] / retained
     counts["share_shift_pp"] = counts["retained_share_pct"] - counts["roster_share_pct"]
-    counts["expected_excluded_uniform"] = counts["roster_rows"] * (total-retained) / total
+    counts["expected_excluded_uniform"] = counts["roster_rows"] * (total - retained) / total
     return counts.sort_values("share_shift_pp", ascending=True, kind="stable")
 
 
@@ -66,7 +66,7 @@ def uniform_filter_benchmark(counts):
 
 def shift_plot(counts, directory):
     fig, ax = plt.subplots(figsize=(9, 6.9), layout="constrained")
-    labels = [f"{party}  (n={row.roster_rows})" for party, row in counts.iterrows()]
+    labels = [f"{party}  (n={size})" for party, size in counts["roster_rows"].items()]
     shifts = counts["share_shift_pp"].to_numpy()
     y = np.arange(len(shifts))
     ax.barh(y, shifts, color=np.where(shifts >= 0, POSITIVE, NEGATIVE), height=0.64)
@@ -78,7 +78,8 @@ def shift_plot(counts, directory):
     ax.set_title("Link filtering changes the roster's composition", loc="left", pad=14)
     for position, shift in zip(y, shifts):
         offset = 0.035 if shift >= 0 else -0.035
-        ax.text(shift + offset, position, f"{shift:+.2f}", va="center",
+        value = f"{shift:+.3f}" if abs(shift) < 0.005 else f"{shift:+.2f}"
+        ax.text(shift + offset, position, value, va="center",
                 ha="left" if shift >= 0 else "right", fontsize=8, color=INK)
     fig.savefig(directory / "representation-shifts.png", dpi=170)
     plt.close(fig)
@@ -90,7 +91,7 @@ def benchmark_plot(distances, benchmark, observed, directory):
     upper = benchmark["percentile_95_tv_pp"]
     ax.axvline(upper, color=MUTED, linestyle="--", label=f"95th percentile · {upper:.2f} pp")
     ax.axvline(observed, color=NEGATIVE, linewidth=2, label=f"Observed · {observed:.2f} pp")
-    ax.legend(frameon=False, loc="upper right")
+    ax.legend(frameon=False, loc="upper right", bbox_to_anchor=(0.91, 1), fontsize=9)
     ax.set(xlabel="Total variation in roster composition (pp)", ylabel="Simulations", xlim=(0, None))
     ax.set_title("Observed shift exceeds the uniform-removal benchmark", loc="left", pad=14)
     fig.savefig(directory / "uniform-removal.png", dpi=170)
@@ -121,6 +122,11 @@ def main():
     duplicate = linked & labelled.duplicated(["group", "handle"])
     unique_within_group = labelled.loc[~duplicate]
     with_unlabelled = roster.assign(group=roster["group"].replace("", "(unlabelled)"))
+    dataverse = load_roster(DATAVERSE, DATAVERSE_CHECKSUM, "DataverseV8_6770164.csv")
+    dataverse_labelled = dataverse.loc[dataverse["group"].ne("")]
+    dataverse_linked = dataverse_labelled["handle"].notna()
+    dataverse_counts = compare_shares(dataverse_labelled, dataverse_linked)
+    _, dataverse_benchmark = uniform_filter_benchmark(dataverse_counts)
     variants = {
         "main": variant_summary(labelled, linked),
         "unique_within_group": variant_summary(
@@ -128,6 +134,7 @@ def main():
         ),
         "include_unlabelled": variant_summary(with_unlabelled, with_unlabelled["handle"].notna()),
         "require_scheme": variant_summary(labelled, linked & labelled["has_scheme"]),
+        "dataverse_v8": variant_summary(dataverse_labelled, dataverse_linked),
     }
     shared_handles = labelled.loc[linked].groupby("handle")["group"].nunique().gt(1)
     summary = {
@@ -141,6 +148,11 @@ def main():
         "handles_linked_to_multiple_groups": int(shared_handles.sum()),
         "dataset_variants": variants,
         "uniform_removal_benchmark": benchmark,
+        "dataverse_v8": {
+            "source_rows": len(dataverse),
+            "groups": len(dataverse_counts),
+            "uniform_removal_benchmark": dataverse_benchmark,
+        },
     }
     results = ROOT / "results"
     figures = ROOT / "figures"
