@@ -1,0 +1,56 @@
+{
+  "source_rows": 1574,
+  "unlabelled_rows": 73,
+  "groups": 17,
+  "missing_links": 104,
+  "nonblank_unparseable_links": 0,
+  "usable_schemeless_links": 232,
+  "duplicate_link_rows_within_group": 106,
+  "handles_linked_to_multiple_groups": 8,
+  "dataset_variants": {
+    "main": {
+      "roster_rows": 1501,
+      "retained_rows": 1397,
+      "tv_pp": 2.146552739595698,
+      "largest_gain": "CHP",
+      "largest_gain_pp": 0.7806773532510185,
+      "largest_loss": "GELECEK",
+      "largest_loss_pp": -1.0236077403897283
+    },
+    "unique_within_group": {
+      "roster_rows": 1395,
+      "retained_rows": 1291,
+      "tv_pp": 2.198679026844242,
+      "largest_gain": "AKP",
+      "largest_gain_pp": 0.7854209873149927,
+      "largest_loss": "GELECEK",
+      "largest_loss_pp": -1.0505595673382597
+    },
+    "include_unlabelled": {
+      "roster_rows": 1574,
+      "retained_rows": 1470,
+      "tv_pp": 2.11887041983248,
+      "largest_gain": "CHP",
+      "largest_gain_pp": 0.6885702184304456,
+      "largest_loss": "GELECEK",
+      "largest_loss_pp": -1.0033797508838358
+    },
+    "require_scheme": {
+      "roster_rows": 1501,
+      "retained_rows": 1165,
+      "tv_pp": 12.577938027009173,
+      "largest_gain": "AKP",
+      "largest_gain_pp": 4.322440261570968,
+      "largest_loss": "GELECEK",
+      "largest_loss_pp": -5.979475771517129
+    }
+  },
+  "uniform_removal_benchmark": {
+    "seed": 2023,
+    "draws": 99999,
+    "median_tv_pp": 0.7662751198556751,
+    "percentile_95_tv_pp": 1.1388256075524905,
+    "tail_count": 0,
+    "monte_carlo_p": 1e-05
+  }
+}

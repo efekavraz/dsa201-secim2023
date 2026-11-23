@@ -15,8 +15,8 @@ SOURCE = (
 CHECKSUM = "00979abc6d308c6e8638faa90fdf33c0db7b53edbe5014ec824e47c2e9b4ccce"
 CACHE = ROOT / "data" / "raw" / "TwitterAccountList.csv"
 ACCOUNT_URL = re.compile(
-    r"(?:https?://)?(?:(?:www|mobile)\.)?(?:twitter\.com|x\.com)"
-    r"/@?([a-z0-9_]{1,15})/?(?:\?[^#]*)?(?:#.*)?",
+    r"\A(?:https?://)?(?:(?:www|mobile)\.)?(?:twitter\.com|x\.com)"
+    r"/@?([a-z0-9_]{1,15})/?(?:\?[^#]*)?(?:#.*)?\Z",
     re.IGNORECASE | re.ASCII,
 )
 
